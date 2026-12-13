@@ -26,7 +26,8 @@ public static class ConfigFix
     // 单行删的键（任意缩进）：这些只该出现在顶层，嵌套出现也删
     private static readonly HashSet<string> LineDropKeys = new HashSet<string>
     {
-        "geodata-mode", "geodata-loader", "geo-auto-update", "geo-update-interval"
+        "geodata-mode", "geodata-loader", "geo-auto-update", "geo-update-interval",
+        "global-client-fingerprint"
     };
 
     // 从一行里提取键名：去掉列表符、引号，认 "key": / 'key': / key:
@@ -127,6 +128,37 @@ public static class ConfigFix
             if (LineDropKeys.Contains(key))
             {
                 geoDataRemoved = true;
+                continue;
+            }
+
+            // 任意行含 RULE-SET 一律删（2026-12-13 fatal: not found rule-set: google）：
+            // 旧逻辑只认以 - 开头的规则行，flow 写法 rules: ['RULE-SET,google,X',...]
+            // 或无 dash/带引号空格的写法会漏。flow 行只剔掉含 RULE-SET/GEOIP/GEOSITE
+            // 的引号条目，保留同行其它规则；剔空或非 flow 整行删。
+            if (lower.Contains("rule-set") || lower.Contains("geoip,") || lower.Contains("geosite,") ||
+                lower.Contains("geoip ,") || lower.Contains("geosite ,"))
+            {
+                bool isRuleSet = lower.Contains("rule-set");
+                if (trimmed.Contains("[") && (trimmed.Contains("'") || trimmed.Contains("\"")))
+                {
+                    string cleaned = System.Text.RegularExpressions.Regex.Replace(line,
+                        @"\s*(['""])[^'""]*(?:rule-set|geoip|geosite)[^'""]*\1\s*,?", "",
+                        System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+                    cleaned = cleaned.Replace("[,", "[").Replace(",]", "]").Replace(",,", ",");
+                    if (isRuleSet) ruleSetRemoved++; else geoRemoved++;
+                    string inside = cleaned.Substring(cleaned.IndexOf('[') + 1);
+                    inside = inside.Substring(0, Math.Max(0, inside.LastIndexOf(']'))).Trim().Trim(',');
+                    if (inside == "") continue; // flow 规则全剔空，整行删，后面补 MATCH
+                    if (section == "rules" || key == "rules")
+                    {
+                        if (key == "rules") { section = "rules"; rulesStart = outLines.Count; }
+                        ruleCount++;
+                        if (cleaned.ToUpperInvariant().Contains("MATCH")) hasMatch = true;
+                    }
+                    outLines.Add(cleaned);
+                    continue;
+                }
+                if (isRuleSet) ruleSetRemoved++; else geoRemoved++;
                 continue;
             }
 
