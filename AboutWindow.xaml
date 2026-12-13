@@ -5,7 +5,7 @@ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 Title="关于"
 Width="560"
-Height="340"
+Height="400"
 ResizeMode="NoResize"
 WindowStartupLocation="CenterOwner"
 ShowInTaskbar="False"
@@ -25,7 +25,7 @@ https://github.com/chinacanada/Clash-Proxytools-Originalcreation
 </Hyperlink>
 </TextBlock>
 <TextBlock Margin="0,24,0,0" FontSize="14" LineHeight="24" TextWrapping="Wrap"
-Text="" />
+Text="【如果没有v2rayN我就没有外观参考如果没有mihomo内核我们将不复存在！；我们的诞生离不开每个贡献者的贡献！】" />
 <Button Margin="0,28,0,0" HorizontalAlignment="Right" Width="90"
 Content="关闭" IsCancel="True" Click="BtnClose_Click" />
 </StackPanel>
