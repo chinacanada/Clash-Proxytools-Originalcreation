@@ -651,8 +651,8 @@ private void BtnUpdate_Click(object sender, RoutedEventArgs e) =>
 MessageBox.Show("当前版本 1.0（WPF 版），内核 mihomo v1。", "检查更新");
 private void BtnHelp_Click(object sender, RoutedEventArgs e) =>
 MessageBox.Show("顺序：粘贴订阅链接 → 更新订阅 → 开底部系统代理。\n双击服务器切换，测速按钮批量测延迟。", "帮助");
-private void BtnPromo_Click(object sender, RoutedEventArgs e) =>
-MessageBox.Show("EDGE // SPACE", "推广");
+private void BtnAbout_Click(object sender, RoutedEventArgs e) =>
+new AboutWindow { Owner = this }.ShowDialog();
 private void BtnClose_Click(object sender, RoutedEventArgs e) => Close();
 private void BtnAdd_Click(object sender, RoutedEventArgs e)
 {

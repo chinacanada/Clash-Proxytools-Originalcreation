@@ -68,10 +68,10 @@
                     </StackPanel>
                 </Button>
                 <Separator />
-                <Button Click="BtnPromo_Click">
+                <Button Click="BtnAbout_Click">
                     <StackPanel Orientation="Horizontal">
-                        <materialDesign:PackIcon Margin="0,0,8,0" VerticalAlignment="Center" Kind="BullhornOutline" />
-                        <TextBlock Text="推广" />
+                        <materialDesign:PackIcon Margin="0,0,8,0" VerticalAlignment="Center" Kind="InformationOutline" />
+                        <TextBlock Text="关于" />
                     </StackPanel>
                 </Button>
                 <Separator />
