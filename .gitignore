@@ -1,0 +1,8 @@
+bin/
+obj/
+publish/
+*.bak-*
+gui.ini
+config.yaml
+*.muse-github-snapshot-sync.json
+*.muse-github-snapshot-sync.json.tmp-*
